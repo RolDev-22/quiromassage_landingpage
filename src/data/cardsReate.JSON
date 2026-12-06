@@ -1,0 +1,29 @@
+[
+  {
+    "idRtae": 1,
+    "typeService": "INDIVIDUAL",
+    "nameService": "Masaje Terapéutico",
+    "descriptionService": "Atención puntual para liberar tensiones corporales.",
+    "priceServiceN": "18.000",
+    "priceServiceD": "25.000",
+    "activeControl": false
+  },
+  {
+    "idRtae": 2,
+    "typeService": "PACK CONTINUO",
+    "nameService": "Pack 3 sesiones",
+    "descriptionService": "PLan progresivo para corregir dolencias musculares.",
+    "priceServiceN": "48.000",
+    "priceServiceD": "62.000",
+    "activeControl": true
+  },
+  {
+    "idRtae": 3,
+    "typeService": "EXPERIENCIA VIP",
+    "nameService": "Terapia Holística VIP",
+    "descriptionService": "Tratamiento extendido de 80 minutos con aromaterapia.",
+    "priceServiceN": "30.000",
+    "priceServiceD": "40.000",
+    "activeControl": false
+  }
+]

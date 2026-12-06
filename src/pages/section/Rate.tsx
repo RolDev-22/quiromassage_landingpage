@@ -1,6 +1,7 @@
 import { useState } from "react";
 import moveTo from "@/utils/moveTo";
 import cardsService from "@data/cardsService.json";
+import cardsReate from "@data/cardsReate.json";
 import { FaBone } from "react-icons/fa6";
 import { PiFlowerLotusFill } from "react-icons/pi";
 import { MdSportsGymnastics } from "react-icons/md";
@@ -18,10 +19,21 @@ interface Service {
   activeControl: boolean;
 }
 
+interface Rate {
+  idRtae: number;
+  typeService: string;
+  nameService: string;
+  descriptionService: string;
+  priceServiceN: string;
+  priceServiceD: string;
+  activeControl: boolean;
+}
+
 export default function Rate() {
-  const [activeService, setActiveService] = useState(true);
+  const [activeService, setActiveService] = useState("consultorio");
 
   const services: Service[] = cardsService;
+  const rates: Rate[] = cardsReate;
 
   const icons: Record<string, IconType> = {
     FaBone,
@@ -29,6 +41,7 @@ export default function Rate() {
     MdSportsGymnastics,
     GiBowlSpiral,
   };
+
   return (
     <section
       id="rate"
@@ -60,7 +73,7 @@ export default function Rate() {
               </p>
               <button
                 onClick={() => moveTo("reserve")}
-                className={`${i.activeControl ? "bg-(--cl1)" : "bg-(--cl4)/30"} self-center w-75 rounded-lg p-3 text-lg lg:w-50 lg:transition-colors lg:duration-700 lg:hover:bg-(--cl1)`}>
+                className={`${i.activeControl ? "bg-(--cl1)" : "bg-(--cl4)/30"} self-center w-75 rounded-lg p-3 text-lg lg:w-50 lg:transition-colors lg:duration-700 lg:hover:bg-(--cl1) cursor-pointer`}>
                 Seleccionar Servicio
               </button>
             </article>
@@ -75,20 +88,64 @@ export default function Rate() {
         PLANES y TARIFAS
       </h2>
 
-      <div className="flex justify-center w-full">
+      <div className="flex justify-center w-full d-flex flex-col mt-5">
         <div className="w-90 mt-8 inline-flex items-center justify-center bg-navy-950 p-1.5 rounded-full border border-white/10 shadow-2xl gap-2 self-center md:w-xl">
           <button
             id="btn-pricing-clinic"
-            onClick={() => setActiveService(!activeService)}
-            className={`flex flex-row items-center rounded-full p-3 gap-2 justify-center ${activeService ? "bg-(--cl1) text-(--cl2)" : "bg-transparent text-(--cl6)"} md:w-1/2`}>
+            onClick={() => setActiveService("consultorio")}
+            className={`flex flex-row items-center rounded-full p-3 gap-2 justify-center ${activeService === "consultorio" ? "bg-(--cl1) text-(--cl2)" : "bg-transparent text-(--cl6)"} md:w-1/2 cursor-pointer`}>
             <GiFamilyHouse size={24} /> En Consultorio (Naranjo)
           </button>
           <button
             id="btn-pricing-home"
-            onClick={() => setActiveService(!activeService)}
-            className={`flex flex-row items-center rounded-full p-3 gap-2 justify-center ${!activeService ? "bg-(--cl1) text-(--cl2)" : "bg-transparent text-(--cl6)"} md:w-1/2`}>
+            onClick={() => setActiveService("domicilio")}
+            className={`flex flex-row items-center rounded-full p-3 gap-2 justify-center ${activeService === "domicilio" ? "bg-(--cl1) text-(--cl2)" : "bg-transparent text-(--cl6)"} md:w-1/2 cursor-pointer`}>
             <TbTruckDelivery size={24} /> A Domicilio (Corredores)
           </button>
+        </div>
+        <div className="w-full grid grid-cols-1 self-center  mt-5 p-3 gap-5 md:grid-cols-2 md:gap-3 lg:w-12/12 2xl:w-10/12 lg:grid-cols-3">
+          {rates.map((i) => {
+            const serviceName = i.nameService.toLowerCase();
+
+            const buttonText = serviceName.includes("masaje")
+              ? "Elegir Plan"
+              : serviceName.includes("pack")
+                ? "Elegir Paquete"
+                : serviceName.includes("terapia")
+                  ? "Elegir Plan VIP"
+                  : "Ver Servicio";
+            return (
+              <article
+                key={i.idRtae}
+                className={`${i.activeControl ? "border-(--cl1)" : "border-white/10"} softEntry relative flex flex-col justify-between p-3 border gap-3 rounded-2xl bg-white/10 h-12/12 before:content-[''] before:absolute before:inset-0 before:rounded-2xl before:border before:border-white/20 before:pointer-events-none backdrop-blur-[2px] lg:transition lg:duration-300 lg:ease-in-out lg:hover:-translate-y-1.5 lg:hover:border-(--cl1)`}>
+                {i.activeControl && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 uppercase tracking-widest bg-(--cl1) p-0.5 px-2 rounded-full ">
+                    Recomendado
+                  </div>
+                )}
+
+                <span className="text-md text-(--cl0)">{i.typeService}</span>
+                <h2 className="text-4xl font-bold font-fnt6 lg:text-3xl 2xl:text-4xl">
+                  {i.nameService}
+                </h2>
+                <p className="text-(--cl6) text-justify w-70 lg:w-full">
+                  {i.descriptionService}
+                </p>
+                <span className="text-(--cl1) text-4xl font-bold font-fnt5">
+                  ₡{" "}
+                  {activeService === "consultorio"
+                    ? i.priceServiceN
+                    : i.priceServiceD}
+                </span>
+
+                <button
+                  onClick={() => moveTo("reserve")}
+                  className={`${i.activeControl ? "bg-(--cl1)" : "bg-(--cl4)/30"} self-center w-75 rounded-lg p-3 text-lg cursor-pointer lg:w-50 lg:transition-colors lg:duration-700 lg:hover:bg-(--cl1)`}>
+                  {buttonText}
+                </button>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

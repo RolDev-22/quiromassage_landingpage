@@ -2,6 +2,7 @@ import { useState } from "react";
 import logo from "/logo.png";
 import TopBar from "@header/TopBar/TopBar";
 import Navbar from "@header/Navbar/Navbar";
+import moveTo from "@utils/moveTo";
 import { FaRegCalendarCheck } from "react-icons/fa6";
 
 export const Header = () => {
@@ -31,10 +32,10 @@ export const Header = () => {
 
         <Navbar active={active} />
 
-        <a
-          href="#"
-          className="hoverA flex flex-row items-center py-1 px-1 font-bold text-cyan-300 border-2 border-cyan-300 rounded-4xl md:py-3 md:px-5 lg:hover:text-slate-900 lg:hover:bg-cyan-300">
-          <p className="flex flex-row gap-2 items-center">
+        <a className="hoverA flex flex-row items-center py-1 px-1 font-bold text-cyan-300 border-2 border-cyan-300 rounded-4xl cursor-pointer md:py-3 md:px-5 lg:hover:text-slate-900 lg:hover:bg-cyan-300">
+          <p
+            onClick={() => moveTo("reserve")}
+            className="flex flex-row gap-2 items-center">
             <FaRegCalendarCheck size={15} className="hidden md:flex" /> Agendar{" "}
             <span className="hidden md:flex">Cita</span>
           </p>
